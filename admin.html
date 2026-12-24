@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#080d0a">
+
+    <title>Administración | Skyriss</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- Biblioteca de Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
+    <!-- Conexión del proyecto -->
+    <script src="js/supabase.js" defer></script>
+
+    <!-- Sistema de administración -->
+    <script src="js/admin.js" defer></script>
+</head>
+
+<body>
+
+    <main class="admin-container">
+
+        <section class="admin-login" id="admin-login">
+
+            <div class="admin-brand">
+                <span>SKYRISS</span>
+                <small>Panel de administración</small>
+            </div>
+
+            <h1>Acceso privado</h1>
+
+            <p>
+                Inicia sesión para administrar los comentarios
+                de Skyriss.
+            </p>
+
+            <form id="login-form">
+
+                <div class="admin-field">
+
+                    <label for="admin-email">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="admin-email"
+                        autocomplete="username"
+                        placeholder="Tu correo electrónico"
+                        required
+                    >
+
+                </div>
+
+                <div class="admin-field">
+
+                    <label for="admin-password">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="admin-password"
+                        autocomplete="current-password"
+                        placeholder="Tu contraseña"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" id="login-button">
+                    Iniciar sesión
+                </button>
+
+                <p
+                    class="admin-message"
+                    id="login-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <a href="index.html" class="admin-back">
+                Volver a Skyriss
+            </a>
+
+        </section>
+
+
+        <section class="admin-dashboard" id="admin-dashboard" hidden>
+
+            <header class="admin-header">
+
+                <div>
+                    <span>SKYRISS</span>
+                    <h1>Moderación de comentarios</h1>
+                </div>
+
+                <button type="button" id="logout-button">
+                    Cerrar sesión
+                </button>
+
+            </header>
+
+            <div class="admin-welcome">
+                <p id="admin-user"></p>
+                <p>
+                    Revisa los comentarios antes de permitir
+                    su publicación.
+                </p>
+            </div>
+
+            <div class="admin-filters">
+
+                <button type="button" data-filter="todos" class="active">
+                    Todos
+                </button>
+
+                <button type="button" data-filter="pendiente">
+                    Pendientes
+                </button>
+
+                <button type="button" data-filter="aprobado">
+                    Aprobados
+                </button>
+
+                <button type="button" data-filter="rechazado">
+                    Rechazados
+                </button>
+
+            </div>
+
+            <div
+                id="admin-comments"
+                class="admin-comments"
+                aria-live="polite"
+            >
+                Cargando comentarios...
+            </div>
+
+            <p
+                id="admin-feedback"
+                class="admin-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Conoce Skyriss, sus modalidades de cuenta y el proceso para comenzar en el trading.">
+
+    <meta name="theme-color" content="#080d0a">
+
+    <title>Skyriss | Inversiones digitales</title>
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/comentarios.css">
+    <link rel="stylesheet" href="css/grafica.css">
+
+
+    <!-- JAVASCRIPT -->
+
+    <!-- Biblioteca oficial de Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
+    <!-- conexion con el proyecto -->
+    <script src="js/supabase.js" defer></script>
+
+    <!-- Funciones de Skyriss -->
+    <script src="js/servicios.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/comentarios.js" defer></script>
+    <script src="js/grafica.js" defer></script>
+    
+</head>
+
+<body>
+
+    <!-- =================================
+         ENCABEZADO
+    ================================== -->
+
+    <header class="header" id="inicio">
+
+        <div class="container header-content">
+
+            <a href="#inicio" class="logo">
+                SKYRISS
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="navigation">
+
+                ☰
+
+            </button>
+
+            <nav class="navigation" id="navigation">
+
+                <ul class="nav-list">
+
+                    <li class="nav-item dropdown">
+
+                        <a href="#cuentas" class="nav-link" aria-expanded="false">
+                            Cuenta <span>⌄</span>
+                        </a>
+
+                        <ul class="dropdown-menu">
+
+                            <li><a href="#cent">Cent</a></li>
+                            <li><a href="#standard">Standard</a></li>
+                            <li><a href="#plus">Plus</a></li>
+                            <li><a href="#pro">Pro</a></li>
+                            <li><a href="#institucional">Institucional</a></li>
+                            <li><a href="#raw">Raw</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li>
+                        <a href="#como-empezar" class="nav-link">
+                            Cómo empezar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#preguntas" class="nav-link">
+                            Preguntas
+ 
+                        </a> 
+                    </li>
+                    
+                    <li>
+                        <a href="https://crm.skyriss.com/user/invite/4fRryV3ncL"
+                        class="btn-register"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                           Abrir cuenta
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =================================
+             PORTADA
+        ================================== -->
+
+        <section class="hero" id="portada">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="section-tag">
+                        EXPLORA EL MERCADO FINANCIERO
+                    </span>
+
+                    <h1>
+                        Descubre nuevas posibilidades
+                        en el mundo de las inversiones digitales.
+                    </h1>
+
+                    <p>
+                        Conoce Skyriss, explora sus modalidades de
+                        cuenta y descubre cómo funciona el proceso
+                        para comenzar.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#cuentas" class="btn btn-primary">
+                            Conocer cuentas
+                        </a>
+
+                        <a href="#como-empezar" class="btn btn-secondary">
+                            Cómo empezar
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRÁFICA -->
+
+                <div class="hero-visual">
+
+                    <div class="chart-container">
+
+                        <div class="chart-heading">
+
+                            <h3>Mercado financiero</h3>
+
+                            <span class="chart-label">
+                                Gráfica ilustrativa
+                            </span>
+
+                        </div>
+
+                        <div
+                            class="candlestick-chart"
+                            role="img"
+                            aria-label="Gráfica ilustrativa de velas japonesas">
+
+                        </div>
+
+                        <p class="chart-disclaimer">
+                            Representación visual ilustrativa.
+                            No muestra cotizaciones ni datos de mercado
+                            en tiempo real.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             PRESENTACIÓN
+        ================================== -->
+
+        <section class="introduction">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">
+                        CONOCE SKYRISS
+                    </span>
+
+                    <h2>
+                        Explora el trading digital
+                    </h2>
+
+                    <p>
+                        El trading consiste en comprar y vender
+                        instrumentos financieros buscando aprovechar
+                        los movimientos de sus precios. Estas
+                        operaciones implican riesgos de pérdida.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             CUENTAS
+        ================================== -->
+
+        <section class="accounts" id="cuentas">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">
+                        MODALIDADES DISPONIBLES
+                    </span>
+
+                    <h2>
+                        Conoce nuestras cuentas
+                    </h2>
+
+                    <p>
+                        Explora las diferentes modalidades disponibles
+                        y consulta sus características.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="accounts-grid"
+                    id="accounts-grid">
+
+                    <!-- Las cuentas se generan desde servicios.js -->
+
+                </div>
+
+
+                <p class="accounts-note">
+                    Las características y condiciones de cada cuenta
+                    deben consultarse en la documentación oficial
+                    de Skyriss.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             CÓMO EMPEZAR
+        ================================== -->
+
+        <section class="how-it-works" id="como-empezar">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">
+                        COMIENZA A CONOCER LA PLATAFORMA
+                    </span>
+
+                    <h2>
+                        Cómo empiezas
+                    </h2>
+
+                    <p>
+                        Conoce las etapas generales del proceso.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+
+                        <span class="step-number">01</span>
+
+                        <h3>Registro</h3>
+
+                        <p>
+                            Completa el proceso de registro
+                            mediante los canales oficiales.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <span class="step-number">02</span>
+
+                        <h3>Verificación</h3>
+
+                        <p>
+                            Proporciona la documentación necesaria
+                            para verificar tu identidad.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <span class="step-number">03</span>
+
+                        <h3>Depósito</h3>
+
+                        <p>
+                            Consulta los requisitos y condiciones
+                            antes de realizar cualquier depósito.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <span class="step-number">04</span>
+
+                        <h3>Conoce la plataforma</h3>
+
+                        <p>
+                            Familiarízate con sus herramientas
+                            y comprende los riesgos de operar.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             PREGUNTAS FRECUENTES
+        ================================== -->
+
+        <section class="faq" id="preguntas">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">
+                        INFORMACIÓN
+                    </span>
+
+                    <h2>
+                        Preguntas frecuentes
+                    </h2>
+
+                </div>
+
+
+                <div class="faq-container">
+
+                    <article class="faq-item">
+
+                        <button
+                            type="button"
+                            class="faq-question"
+                            aria-expanded="false">
+
+                            ¿Necesito experiencia previa?
+
+                            <span>+</span>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                No necesitas experiencia previa para
+                                conocer la plataforma. Sin embargo,
+                                es importante informarte sobre los
+                                instrumentos financieros y sus riesgos.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button
+                            type="button"
+                            class="faq-question"
+                            aria-expanded="false">
+
+                            ¿Qué tipos de cuenta existen?
+
+                            <span>+</span>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Skyriss presenta seis modalidades:
+                                Cent, Standard, Plus, Pro, Institucional y Raw.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button
+                            type="button"
+                            class="faq-question"
+                            aria-expanded="false">
+
+                            ¿Cómo puedo comenzar?
+
+                            <span>+</span>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                El proceso contempla registro,
+                                verificación de identidad y, cuando
+                                corresponda, depósito conforme a las
+                                condiciones de la cuenta.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button
+                            type="button"
+                            class="faq-question"
+                            aria-expanded="false">
+
+                            ¿El trading garantiza ganancias?
+
+                            <span>+</span>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                En Skyriss creemos en la transparencia: Como en toda operación financiera, los rendimientos pueden variar y conllevan ciertos riesgos. Te recomendamos invertir de acuerdo con tu perfil. 
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button
+                            type="button"
+                            class="faq-question"
+                            aria-expanded="false">
+
+                            ¿Cómo puedo recibir información?
+
+                            <span>+</span>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Puedes utilizar el formulario de
+                                contacto para solicitar información
+                                sobre el proceso.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             COMENTARIOS
+        ================================== -->
+
+        <section class="comments" id="comentarios">
+
+            <div class="container comments-content">
+
+                <div class="comments-heading">
+
+                    <span class="section-tag">
+                        EXPERIENCIAS Y OPINIONES
+                    </span>
+
+                    <h2>
+                        Comentarios
+                    </h2>
+
+                    <p>
+                        Un espacio para compartir opiniones
+                        y experiencias reales.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="comments-area"
+                    id="comments-area">
+
+                    <!-- El formulario se genera desde comentarios.js -->
+
+                    <p class="comments-empty">
+                        Todavía no hay comentarios publicados.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             CONTACTO
+        ================================== -->
+
+        <section class="contact" id="contacto">
+
+            <div class="container contact-content">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">
+                        ESTAMOS PARA INFORMARTE
+                    </span>
+
+                    <h2>
+                        ¿Quieres conocer más?
+                    </h2>
+
+                    <p>
+                        Déjanos tus datos para solicitar información
+                        sobre Skyriss.
+                    </p>
+
+                </div>
+
+
+                <form
+                    class="contact-form"
+                    id="contact-form">
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Nombre completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                            autocomplete="name"
+                            placeholder="Tu nombre">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="country">
+                            País
+                        </label>
+
+                        <select
+                            id="country"
+                            name="country"
+                            required>
+
+                            <option value="">
+                                Selecciona tu país
+                            </option>
+
+                            <option value="México">México</option>
+                            <option value="Colombia">Colombia</option>
+                            <option value="Argentina">Argentina</option>
+                            <option value="Chile">Chile</option>
+                            <option value="Perú">Perú</option>
+                            <option value="Otro">Otro</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            autocomplete="email"
+                            placeholder="correo@ejemplo.com">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            WhatsApp
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            required
+                            autocomplete="tel"
+                            placeholder="Tu número de contacto">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="account">
+                            Cuenta de interés
+                        </label>
+
+                        <select
+                            id="account"
+                            name="account"
+                            required>
+
+                            <option value="">
+                                Selecciona una cuenta
+                            </option>
+
+                            <option value="Cent">Cent</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Plus">Plus</option>
+                            <option value="Pro">Pro</option>
+                            <option value="Raw">Raw</option>
+
+                            <option value="Institucional">
+                                Institucional
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="message">
+                            Comentarios (opcional)
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="4"
+                            placeholder="Escribe tu consulta"></textarea>
+
+                    </div>
+
+
+                    <div class="form-group privacy-consent">
+
+                        <label for="privacy-consent">
+
+                            <input
+                                type="checkbox"
+                                id="privacy-consent"
+                                required>
+
+                            He leído el aviso de privacidad
+                            y acepto el tratamiento de mis datos
+                            conforme a sus términos.
+
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+
+                        Solicitar información
+
+                    </button>
+
+
+                    <p
+                        class="form-message"
+                        id="form-message"
+                        aria-live="polite">
+
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             AVISO DE RIESGO
+        ================================== -->
+
+        <section
+            class="risk-notice"
+            id="aviso-riesgo">
+
+            <div class="container">
+
+                <h2>
+                    Aviso de riesgo
+                </h2>
+
+                <p>
+                    El trading implica riesgos e incluso la
+                    pérdida total del capital invertido. El
+                    apalancamiento puede incrementar las pérdidas.
+                    Estas operaciones no son adecuadas para todas
+                    las personas.
+                </p>
+
+                <p>
+                    La información de este sitio tiene fines
+                    informativos y no garantiza resultados ni
+                    constituye una recomendación individualizada
+                    de inversión.
+                </p>
+
+                <a href="#aviso-riesgo" class="legal-link">
+                    Aviso de privacidad pendiente de aprobación
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         PIE DE PÁGINA
+    ================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <a href="#inicio" class="logo">
+                    SKYRISS
+                </a>
+
+                <p>
+                    Información sobre inversiones digitales
+                    y modalidades de cuenta.
+                </p>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contacto</h3>
+
+                <a href="#contacto" class="social-link">
+                    Contáctanos
+                </a>
+
+                <a 
+                    href="http://wa.me/525634837859"
+                    class="social-link btn-register"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    WhatsApp
+                </a>
+
+                <a 
+                    href="http://www.facebook.com/share/1EGg4AMyD2"
+                    class="social-link btn-register"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Facebook
+                </a>
+
+            </div>
+
+
+            <div class="footer-location">
+
+                <h3>Atención</h3>
+
+                <p>
+                    Reforma 222, Ciudad de México.
+                </p>
+
+                <p>
+                    Horario: 9:00 a 18:00.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Skyriss. Información sujeta a aprobación
+                de la empresa.
+            </p>
+
+            <p class="developer-credit">
+
+                Desarrollado por
+
+                <a href="#" target="_blank" rel="noopener">
+                    Soporte Digital M13
+                </a>
+
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

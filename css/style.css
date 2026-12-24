@@ -1,0 +1,767 @@
+/* ==========================================
+   SKYRISS - DISEÑO PRINCIPAL
+   Soporte Digital M13
+========================================== */
+
+/* 1. VARIABLES */
+
+:root {
+    --background: #080d0a;
+    --background-light: #0c130e;
+    --surface: #142019;
+    --surface-hover: #1b2b20;
+
+    --primary: #35d879;
+    --primary-dark: #13a85a;
+    --secondary: #b8ffd5;
+
+    --text: #f4fff7;
+    --text-muted: #a5b5aa;
+
+    --border: rgba(255,255,255,0.09);
+
+    --shadow: 0 15px 40px rgba(0,0,0,0.3);
+
+    --radius: 16px;
+    --transition: 0.3s ease;
+}
+
+
+/* 2. REINICIO GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+
+    background-color: #080d0a;
+
+    background-image:
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(35, 190, 95, 0.27) 0%,
+            rgba(25, 130, 65, 0.15) 25%,
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #080d0a 0%,
+            #080d0a 35%,
+            #060a07 70%,
+            #040705 100%
+        );
+
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 100% 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+
+/* 3. ENCABEZADO */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(8,13,10,0.92);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    min-height: 85px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--primary);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-link {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+.nav-item {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    min-width: 190px;
+    padding: 12px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(10px);
+    transition: var(--transition);
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.dropdown-menu a:hover {
+    background: var(--surface-hover);
+    color: var(--primary);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+
+/* 4. PORTADA */
+
+.hero {
+    min-height: 620px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 45%,
+            rgba(35, 210, 110, 0.12),
+            transparent 48%
+        ),
+        transparent;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--primary);
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 4.5vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero-text p {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 510px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* 5. BOTONES */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 14px 25px;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #061109;
+}
+
+.btn-primary:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(33,216,121,0.1);
+    transform: translateY(-3px);
+}
+
+
+/* 6. GRÁFICA */
+
+.chart-container {
+    background: linear-gradient(
+        145deg,
+        #15271b,
+        #0b130e
+    );
+
+    border: 1px solid rgba(33,216,121,0.2);
+    border-radius: 20px;
+
+    padding: 30px;
+
+    min-height: 320px;
+
+    box-shadow: var(--shadow);
+}
+
+.chart-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.candlestick-chart {
+    height: 220px;
+    margin-top: 25px;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 35px 35px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* 7. SECCIONES GENERALES */
+
+section:not(.hero) {
+    padding: 100px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.section-heading h2,
+.comments-heading h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 18px;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+
+/* 8. PRESENTACIÓN */
+
+.introduction {
+    background: rgba(5, 10, 7, 0.25);
+}
+
+
+/* 9. CUENTAS */
+
+.accounts {
+    background: rgba(5, 10, 7, 0.35);
+}
+
+.accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.account-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 32px 25px;
+
+    transition: var(--transition);
+}
+
+.account-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.account-icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(33,216,121,0.12);
+    color: var(--primary);
+
+    border-radius: 12px;
+
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+.account-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.account-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.account-button {
+    display: inline-block;
+
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.account-button:hover {
+    color: var(--secondary);
+}
+
+.accounts-note {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+
+/* 10. PASOS */
+
+.how-it-works {
+    background: rgba(5, 10, 7, 0.45);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+    padding: 30px 24px;
+
+    transition: var(--transition);
+}
+
+.step-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.step-number {
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.step-card h3 {
+    margin: 18px 0 12px;
+    font-size: 19px;
+}
+
+.step-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* 11. PREGUNTAS FRECUENTES */
+
+.faq {
+    background: rgba(5, 10, 7, 0.55);
+}
+
+.faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq-question {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 23px 5px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--text);
+    text-align: left;
+
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.faq-question span {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 5px 22px;
+}
+
+.faq-answer p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+
+/* 12. COMENTARIOS */
+
+.comments {
+    background: rgba(5, 10, 7, 0.65);
+}
+
+.comments-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.comments-heading p {
+    color: var(--text-muted);
+}
+
+.comments-area {
+    min-height: 170px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 30px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.comments-empty {
+    color: var(--text-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* 13. CONTACTO */
+
+.contact {
+    background: rgba(5, 10, 7, 0.75);
+}
+
+.contact-form {
+    max-width: 650px;
+    margin: auto;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    padding: 40px;
+
+    border-radius: var(--radius);
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 14px;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    color: var(--text);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.form-group select option {
+    background: var(--surface);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.privacy-consent label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.privacy-consent input {
+    width: auto;
+    margin-top: 5px;
+    accent-color: var(--primary);
+}
+
+.privacy-link,
+.legal-link {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.contact-form .btn {
+    width: 100%;
+    border: none;
+}
+
+.form-message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* 14. AVISO DE RIESGO */
+
+.risk-notice {
+    background: #080d0a;
+    border-top: 1px solid var(--border);
+}
+
+.risk-notice h2 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.risk-notice p {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+
+/* 15. PIE DE PÁGINA */
+
+.footer {
+    background: #040705;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px;
+
+    padding-top: 65px;
+    padding-bottom: 55px;
+}
+
+.footer-content h3 {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.footer-content p,
+.footer-content a:not(.logo) {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.footer-contact a {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.footer-content a:hover {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+
+    padding: 22px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.developer-credit a {
+    color: var(--primary);
+}
+
+
+/* 16. EFECTOS GENERALES */
+
+::selection {
+    background: var(--primary);
+    color: #061109;
+}
+
+/*BOTON ABRIR CUENTA*/
+.btn-register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    background: #20d5a2;
+    color: #080d0a;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+.btn-register:hover {
+    background: #36efbd;
+    transform: translateY(-2px);
+}

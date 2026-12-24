@@ -1,0 +1,370 @@
+ /* =====================================
+   SKYRISS - ESTILOS DE ADMINISTRACIÓN
+===================================== */
+
+:root {
+    --admin-bg: #080d0a;
+    --admin-card: #101a14;
+    --admin-green: #20d5a2;
+    --admin-text: #f1f5f2;
+    --admin-muted: #a4b3a8;
+    --admin-border: rgba(255, 255, 255, 0.09);
+    --admin-red: #e46b6b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top right, #173426 0%, transparent 40%),
+        var(--admin-bg);
+    color: var(--admin-text);
+    font-family: Arial, sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.admin-container {
+    width: min(100% - 32px, 1050px);
+    margin: 0 auto;
+    padding: 50px 0;
+}
+
+/* =====================================
+   ACCESO
+===================================== */
+
+.admin-login {
+    width: min(100%, 430px);
+    margin: 50px auto;
+    padding: 35px;
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.admin-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 35px;
+}
+
+.admin-brand span,
+.admin-header span {
+    color: var(--admin-green);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.admin-brand small {
+    color: var(--admin-muted);
+}
+
+.admin-login h1 {
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.admin-login > p {
+    color: var(--admin-muted);
+    line-height: 1.6;
+}
+
+.admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.admin-field label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-field input {
+    width: 100%;
+    padding: 14px;
+    color: white;
+    background: #080f0a;
+    border: 1px solid var(--admin-border);
+    border-radius: 9px;
+    outline: none;
+}
+
+.admin-field input:focus {
+    border-color: var(--admin-green);
+}
+
+#login-button {
+    width: 100%;
+    margin-top: 28px;
+    padding: 14px;
+    color: #07130d;
+    background: var(--admin-green);
+    border: none;
+    border-radius: 9px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+#login-button:hover {
+    background: #42edbd;
+}
+
+#login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-back {
+    display: block;
+    margin-top: 25px;
+    color: var(--admin-green);
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* =====================================
+   MENSAJES
+===================================== */
+
+.admin-message {
+    min-height: 20px;
+    margin-top: 18px;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.admin-message.error {
+    color: var(--admin-red);
+}
+
+.admin-message.success {
+    color: var(--admin-green);
+}
+
+/* =====================================
+   PANEL
+===================================== */
+
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-header h1 {
+    margin-bottom: 0;
+    font-size: 27px;
+}
+
+#logout-button {
+    padding: 11px 17px;
+    color: var(--admin-text);
+    background: transparent;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+}
+
+#logout-button:hover {
+    border-color: var(--admin-green);
+}
+
+.admin-welcome {
+    margin: 28px 0;
+    color: var(--admin-muted);
+    line-height: 1.6;
+}
+
+#admin-user {
+    color: var(--admin-green);
+    font-weight: 700;
+}
+
+/* =====================================
+   FILTROS
+===================================== */
+
+.admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.admin-filters button {
+    padding: 10px 17px;
+    color: var(--admin-muted);
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 30px;
+}
+
+.admin-filters button.active {
+    color: #07130d;
+    background: var(--admin-green);
+    border-color: var(--admin-green);
+    font-weight: 700;
+}
+
+/* =====================================
+   TARJETAS DE COMENTARIOS
+===================================== */
+
+.admin-comments {
+    display: grid;
+    gap: 17px;
+}
+
+.admin-comment-card {
+    padding: 22px;
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 13px;
+}
+
+.admin-comment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-comment-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.admin-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.status-pendiente {
+    color: #e9c46a;
+    background: rgba(233, 196, 106, 0.12);
+}
+
+.status-aprobado {
+    color: var(--admin-green);
+    background: rgba(32, 213, 162, 0.12);
+}
+
+.status-rechazado {
+    color: var(--admin-red);
+    background: rgba(228, 107, 107, 0.12);
+}
+
+.admin-comment-text {
+    margin: 20px 0;
+    color: var(--admin-text);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.admin-comment-card small {
+    color: var(--admin-muted);
+}
+
+.admin-comment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.admin-comment-actions button {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.admin-approve {
+    color: #07130d;
+    background: var(--admin-green);
+}
+
+.admin-reject {
+    color: white;
+    background: #783b3b;
+}
+
+.admin-comment-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.admin-empty {
+    padding: 30px;
+    color: var(--admin-muted);
+    text-align: center;
+    background: var(--admin-card);
+    border-radius: 12px;
+}
+
+/* =====================================
+   ADAPTACIÓN MÓVIL
+===================================== */
+
+@media (max-width: 600px) {
+
+    .admin-container {
+        width: min(100% - 22px, 1050px);
+        padding: 25px 0;
+    }
+
+    .admin-login {
+        margin: 25px auto;
+        padding: 25px 20px;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-header h1 {
+        font-size: 23px;
+    }
+
+    .admin-comment-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-filters button {
+        flex-grow: 1;
+    }
+
+    .admin-comment-actions button {
+        flex: 1;
+    }
+
+}
