@@ -3,11 +3,11 @@
 ===================================== */
 
 :root {
-    --admin-bg: #080d0a;
-    --admin-card: #101a14;
-    --admin-green: #20d5a2;
-    --admin-text: #f1f5f2;
-    --admin-muted: #a4b3a8;
+    --admin-bg: #080b12;
+    --admin-card: #101b30;
+    --admin-green: #3985ff;
+    --admin-text: #f5f8ff;
+    --admin-muted: #b8c5d8;
     --admin-border: rgba(255, 255, 255, 0.09);
     --admin-red: #e46b6b;
 }
@@ -20,7 +20,7 @@ body {
     margin: 0;
     min-height: 100vh;
     background:
-        radial-gradient(circle at top right, #173426 0%, transparent 40%),
+        radial-gradient(circle at top right, #174b9a 0%, transparent 40%),
         var(--admin-bg);
     color: var(--admin-text);
     font-family: Arial, sans-serif;
@@ -104,7 +104,7 @@ button {
     width: 100%;
     padding: 14px;
     color: white;
-    background: #080f0a;
+    background: #080b12;
     border: 1px solid var(--admin-border);
     border-radius: 9px;
     outline: none;
@@ -118,7 +118,7 @@ button {
     width: 100%;
     margin-top: 28px;
     padding: 14px;
-    color: #07130d;
+    color: #ffffff;
     background: var(--admin-green);
     border: none;
     border-radius: 9px;
@@ -127,7 +127,7 @@ button {
 }
 
 #login-button:hover {
-    background: #42edbd;
+    background: #1763d6;
 }
 
 #login-button:disabled {
@@ -224,7 +224,7 @@ button {
 }
 
 .admin-filters button.active {
-    color: #07130d;
+    color: #ffffff;
     background: var(--admin-green);
     border-color: var(--admin-green);
     font-weight: 700;
@@ -307,7 +307,7 @@ button {
 }
 
 .admin-approve {
-    color: #07130d;
+    color: #ffffff;
     background: var(--admin-green);
 }
 
