@@ -1,6 +1,7 @@
 /* =====================================
    SKYRISS - PANEL DE ADMINISTRACIÓN
    Acceso y moderación de comentarios
+   Versión mejorada
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -23,19 +24,41 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let comentarios = [];
     let filtroActual = "todos";
+    let verificandoSesion = false;
+    let operacionEnCurso = false;
 
     /* =====================================
-       COMPROBAR CONEXIÓN
+       COMPROBAR ELEMENTOS Y CONEXIÓN
     ===================================== */
+
+    const elementos = [
+        loginSection,
+        dashboardSection,
+        loginForm,
+        emailInput,
+        passwordInput,
+        loginButton,
+        loginMessage,
+        logoutButton,
+        adminUser,
+        commentsContainer,
+        adminFeedback
+    ];
+
+    if (elementos.some(elemento => !elemento)) {
+        console.error("Faltan elementos necesarios en admin.html");
+        return;
+    }
 
     if (
         typeof supabaseClient === "undefined" ||
         !supabaseClient
     ) {
-        loginMessage.textContent =
-            "No se pudo conectar con el servicio de administración.";
-
-        console.error("Supabase no está disponible.");
+        mostrarMensaje(
+            loginMessage,
+            "No se pudo conectar con el servicio de administración.",
+            "error"
+        );
 
         loginButton.disabled = true;
         return;
@@ -58,29 +81,56 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     async function verificarAdministrador(usuario) {
 
-        const { data, error } = await supabaseClient
-            .rpc("es_admin_comentarios");
-
-        if (error) {
-            console.error("Error al verificar administrador:", error);
-            throw new Error("No fue posible verificar los permisos.");
+        if (!usuario || !usuario.id) {
+            throw new Error("No se pudo identificar al usuario.");
         }
 
-        if (data !== true) {
-            await supabaseClient.auth.signOut();
+        verificandoSesion = true;
 
-            throw new Error(
-                "Esta cuenta todavía no está autorizada para administrar comentarios."
-            );
+        try {
+
+            const { data, error } = await supabaseClient
+                .rpc("es_admin_comentarios");
+
+            if (error) {
+                console.error("Error de autorización:", error);
+
+                throw new Error(
+                    "No fue posible verificar los permisos."
+                );
+            }
+
+            if (data !== true) {
+
+                await supabaseClient.auth.signOut();
+
+                throw new Error(
+                    "Esta cuenta no está autorizada para administrar comentarios."
+                );
+
+            }
+
+            loginSection.hidden = true;
+            dashboardSection.hidden = false;
+
+            adminUser.textContent =
+                "Sesión iniciada: " + usuario.email;
+
+            await cargarComentarios();
+
+        } catch (error) {
+
+            loginSection.hidden = false;
+            dashboardSection.hidden = true;
+
+            throw error;
+
+        } finally {
+
+            verificandoSesion = false;
+
         }
 
-        loginSection.hidden = true;
-        dashboardSection.hidden = false;
-
-        adminUser.textContent =
-            "Sesión iniciada: " + usuario.email;
-
-        await cargarComentarios();
     }
 
     /* =====================================
@@ -90,6 +140,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     loginForm.addEventListener("submit", async event => {
 
         event.preventDefault();
+
+        if (verificandoSesion) return;
 
         const email = emailInput.value.trim();
         const password = passwordInput.value;
@@ -140,31 +192,42 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         logoutButton.disabled = true;
 
-        const { error } = await supabaseClient.auth.signOut();
+        try {
 
-        if (error) {
+            const { error } = await supabaseClient.auth.signOut();
+
+            if (error) {
+                throw error;
+            }
+
+            comentarios = [];
+
+            dashboardSection.hidden = true;
+            loginSection.hidden = false;
+
+            adminUser.textContent = "";
+            loginForm.reset();
+
+            mostrarMensaje(loginMessage, "");
+            mostrarMensaje(adminFeedback, "");
+
+            commentsContainer.innerHTML = "";
+
+        } catch (error) {
+
             console.error("Error al cerrar sesión:", error);
 
             mostrarMensaje(
                 adminFeedback,
-                "No fue posible cerrar la sesión.",
+                "No fue posible cerrar la sesión. Intenta nuevamente.",
                 "error"
             );
 
+        } finally {
+
             logoutButton.disabled = false;
-            return;
+
         }
-
-        comentarios = [];
-
-        dashboardSection.hidden = true;
-        loginSection.hidden = false;
-
-        loginForm.reset();
-
-        mostrarMensaje(loginMessage, "");
-
-        logoutButton.disabled = false;
 
     });
 
@@ -197,7 +260,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.error("Error al cargar comentarios:", error);
 
             commentsContainer.textContent =
-                "No fue posible cargar los comentarios.";
+                "No fue posible cargar los comentarios. Comprueba tus permisos y conexión.";
 
         }
 
@@ -248,8 +311,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const estado = document.createElement("span");
 
-            estado.className =
-                "admin-status status-" + comentario.estado;
+            estado.className = "admin-status";
+
+            const estadosPermitidos = [
+                "pendiente",
+                "aprobado",
+                "rechazado"
+            ];
+
+            if (estadosPermitidos.includes(comentario.estado)) {
+                estado.classList.add(
+                    "status-" + comentario.estado
+                );
+            }
 
             estado.textContent = comentario.estado;
 
@@ -287,7 +361,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 aprobar.className = "admin-approve";
 
                 aprobar.addEventListener("click", () => {
-                    cambiarEstado(comentario.id, "aprobado", aprobar);
+                    cambiarEstado(
+                        comentario.id,
+                        "aprobado",
+                        aprobar
+                    );
                 });
 
                 const rechazar = document.createElement("button");
@@ -297,7 +375,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 rechazar.className = "admin-reject";
 
                 rechazar.addEventListener("click", () => {
-                    cambiarEstado(comentario.id, "rechazado", rechazar);
+                    cambiarEstado(
+                        comentario.id,
+                        "rechazado",
+                        rechazar
+                    );
                 });
 
                 acciones.appendChild(aprobar);
@@ -321,13 +403,28 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         boton.addEventListener("click", () => {
 
-            filtroActual = boton.dataset.filter;
+            const filtro = boton.dataset.filter;
+
+            const filtrosPermitidos = [
+                "todos",
+                "pendiente",
+                "aprobado",
+                "rechazado"
+            ];
+
+            if (!filtrosPermitidos.includes(filtro)) {
+                return;
+            }
+
+            filtroActual = filtro;
 
             filterButtons.forEach(elemento => {
+
                 elemento.classList.toggle(
                     "active",
                     elemento === boton
                 );
+
             });
 
             mostrarComentarios();
@@ -342,16 +439,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     async function cambiarEstado(id, nuevoEstado, boton) {
 
+        if (operacionEnCurso) return;
+
+        if (!["aprobado", "rechazado"].includes(nuevoEstado)) {
+            return;
+        }
+
         const confirmar = window.confirm(
             nuevoEstado === "aprobado"
                 ? "¿Quieres aprobar y publicar este comentario?"
                 : "¿Quieres rechazar este comentario?"
         );
 
-        if (!confirmar) {
-            return;
-        }
+        if (!confirmar) return;
 
+        operacionEnCurso = true;
         boton.disabled = true;
 
         mostrarMensaje(
@@ -361,20 +463,36 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         try {
 
-            const { error } = await supabaseClient
+            const { data, error } = await supabaseClient
                 .from("comentarios")
                 .update({ estado: nuevoEstado })
-                .eq("id", id);
+                .eq("id", id)
+                .eq("estado", "pendiente")
+                .select("id")
+                .maybeSingle();
 
             if (error) {
                 throw error;
+            }
+
+            if (!data) {
+
+                mostrarMensaje(
+                    adminFeedback,
+                    "El comentario ya no está pendiente o no tienes permisos para modificarlo.",
+                    "error"
+                );
+
+                await cargarComentarios();
+                return;
+
             }
 
             mostrarMensaje(
                 adminFeedback,
                 nuevoEstado === "aprobado"
                     ? "Comentario aprobado y publicado."
-                    : "Comentario rechazado.",
+                    : "Comentario rechazado correctamente.",
                 "success"
             );
 
@@ -386,11 +504,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             mostrarMensaje(
                 adminFeedback,
-                "No fue posible actualizar el comentario.",
+                "No fue posible actualizar el comentario. Comprueba tus permisos y conexión.",
                 "error"
             );
 
-            boton.disabled = false;
+        } finally {
+
+            operacionEnCurso = false;
+
+            if (boton.isConnected) {
+                boton.disabled = false;
+            }
 
         }
 
@@ -409,7 +533,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         if (data.session) {
+
             await verificarAdministrador(data.session.user);
+
+        } else {
+
+            loginSection.hidden = false;
+            dashboardSection.hidden = true;
+
         }
 
     } catch (error) {
