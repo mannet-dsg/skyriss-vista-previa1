@@ -1,26 +1,28 @@
 /* ==========================================
-   SKYRISS - DISEÑO PRINCIPAL
+   SKYRISS - NUEVA IDENTIDAD VISUAL
+   Blanco | Azul | Negro
    Soporte Digital M13
 ========================================== */
 
 /* 1. VARIABLES */
 
 :root {
-    --background: #080d0a;
-    --background-light: #0c130e;
-    --surface: #142019;
-    --surface-hover: #1b2b20;
+    --background: #080d18;
+    --background-light: #101b30;
 
-    --primary: #35d879;
-    --primary-dark: #13a85a;
-    --secondary: #b8ffd5;
+    --surface: rgba(9, 18, 35, 0.88);
+    --surface-hover: rgba(20, 42, 75, 0.96);
 
-    --text: #f4fff7;
-    --text-muted: #a5b5aa;
+    --primary: #3985ff;
+    --primary-dark: #1763d6;
+    --secondary: #a9ceff;
 
-    --border: rgba(255,255,255,0.09);
+    --text: #f5f8ff;
+    --text-muted: #b8c5d8;
 
-    --shadow: 0 15px 40px rgba(0,0,0,0.3);
+    --border: rgba(255,255,255,0.13);
+
+    --shadow: 0 15px 40px rgba(0,0,0,0.25);
 
     --radius: 16px;
     --transition: 0.3s ease;
@@ -45,25 +47,23 @@ body {
     color: var(--text);
     line-height: 1.7;
 
-    background-color: #080d0a;
+    background-color: #080b12;
 
     background-image:
-        radial-gradient(
-            ellipse at 90% 0%,
-            rgba(35, 190, 95, 0.27) 0%,
-            rgba(25, 130, 65, 0.15) 25%,
-            transparent 55%
-        ),
         linear-gradient(
-            180deg,
-            #080d0a 0%,
-            #080d0a 35%,
-            #060a07 70%,
-            #040705 100%
+            135deg,
+            #080b12 0%,
+            #101c35 24%,
+            #174b9a 43%,
+            #3985ff 62%,
+            #c9ddff 82%,
+            #ffffff 100%
         );
 
     background-repeat: no-repeat;
-    background-size: 100% 100%, 100% 100%;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
 a {
@@ -99,8 +99,8 @@ ul {
     top: 0;
     z-index: 1000;
 
-    background: rgba(8,13,10,0.92);
-    backdrop-filter: blur(12px);
+    background: rgba(7, 13, 25, 0.91);
+    backdrop-filter: blur(14px);
 
     border-bottom: 1px solid var(--border);
 }
@@ -154,7 +154,7 @@ ul {
     min-width: 190px;
     padding: 12px;
 
-    background: var(--surface);
+    background: #101b30;
     border: 1px solid var(--border);
     border-radius: 12px;
 
@@ -202,7 +202,7 @@ ul {
     background:
         radial-gradient(
             ellipse at 85% 45%,
-            rgba(35, 210, 110, 0.12),
+            rgba(255,255,255,0.12),
             transparent 48%
         ),
         transparent;
@@ -220,7 +220,7 @@ ul {
 
 .section-tag {
     display: inline-block;
-    color: var(--primary);
+    color: var(--secondary);
 
     font-size: 12px;
     font-weight: 800;
@@ -268,21 +268,22 @@ ul {
 
 .btn-primary {
     background: var(--primary);
-    color: #061109;
+    color: #ffffff;
 }
 
 .btn-primary:hover {
-    background: var(--secondary);
+    background: #6ba5ff;
     transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(57,133,255,0.3);
 }
 
 .btn-secondary {
     border: 1px solid var(--primary);
-    color: var(--primary);
+    color: var(--secondary);
 }
 
 .btn-secondary:hover {
-    background: rgba(33,216,121,0.1);
+    background: rgba(57,133,255,0.15);
     transform: translateY(-3px);
 }
 
@@ -292,11 +293,11 @@ ul {
 .chart-container {
     background: linear-gradient(
         145deg,
-        #15271b,
-        #0b130e
+        #172b49,
+        #080f1d
     );
 
-    border: 1px solid rgba(33,216,121,0.2);
+    border: 1px solid rgba(57,133,255,0.35);
     border-radius: 20px;
 
     padding: 30px;
@@ -318,12 +319,12 @@ ul {
 
     background-image:
         linear-gradient(
-            rgba(255,255,255,0.035) 1px,
+            rgba(255,255,255,0.045) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(255,255,255,0.035) 1px,
+            rgba(255,255,255,0.045) 1px,
             transparent 1px
         );
 
@@ -360,14 +361,14 @@ section:not(.hero) {
 /* 8. PRESENTACIÓN */
 
 .introduction {
-    background: rgba(5, 10, 7, 0.25);
+    background: rgba(8, 16, 31, 0.45);
 }
 
 
 /* 9. CUENTAS */
 
 .accounts {
-    background: rgba(5, 10, 7, 0.35);
+    background: rgba(8, 16, 31, 0.55);
 }
 
 .accounts-grid {
@@ -389,7 +390,7 @@ section:not(.hero) {
 .account-card:hover {
     transform: translateY(-7px);
     border-color: var(--primary);
-    box-shadow: var(--shadow);
+    box-shadow: 0 15px 35px rgba(57,133,255,0.16);
 }
 
 .account-icon {
@@ -399,8 +400,8 @@ section:not(.hero) {
     display: grid;
     place-items: center;
 
-    background: rgba(33,216,121,0.12);
-    color: var(--primary);
+    background: rgba(57,133,255,0.16);
+    color: var(--secondary);
 
     border-radius: 12px;
 
@@ -422,13 +423,13 @@ section:not(.hero) {
 .account-button {
     display: inline-block;
 
-    color: var(--primary);
+    color: var(--secondary);
     font-weight: 700;
     font-size: 13px;
 }
 
 .account-button:hover {
-    color: var(--secondary);
+    color: #ffffff;
 }
 
 .accounts-note {
@@ -442,7 +443,7 @@ section:not(.hero) {
 /* 10. PASOS */
 
 .how-it-works {
-    background: rgba(5, 10, 7, 0.45);
+    background: rgba(8, 16, 31, 0.62);
 }
 
 .steps-grid {
@@ -486,7 +487,7 @@ section:not(.hero) {
 /* 11. PREGUNTAS FRECUENTES */
 
 .faq {
-    background: rgba(5, 10, 7, 0.55);
+    background: rgba(8, 16, 31, 0.68);
 }
 
 .faq-container {
@@ -540,7 +541,7 @@ section:not(.hero) {
 /* 12. COMENTARIOS */
 
 .comments {
-    background: rgba(5, 10, 7, 0.65);
+    background: rgba(8, 16, 31, 0.73);
 }
 
 .comments-content {
@@ -577,7 +578,7 @@ section:not(.hero) {
 /* 13. CONTACTO */
 
 .contact {
-    background: rgba(5, 10, 7, 0.75);
+    background: rgba(8, 16, 31, 0.8);
 }
 
 .contact-form {
@@ -611,7 +612,7 @@ section:not(.hero) {
 
     padding: 14px;
 
-    background: var(--background);
+    background: #080f1d;
     border: 1px solid var(--border);
 
     border-radius: 8px;
@@ -624,10 +625,11 @@ section:not(.hero) {
 .form-group select:focus,
 .form-group textarea:focus {
     border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(57,133,255,0.12);
 }
 
 .form-group select option {
-    background: var(--surface);
+    background: #101b30;
 }
 
 .form-group textarea {
@@ -651,7 +653,7 @@ section:not(.hero) {
 
 .privacy-link,
 .legal-link {
-    color: var(--primary);
+    color: var(--secondary);
     text-decoration: underline;
 }
 
@@ -670,12 +672,12 @@ section:not(.hero) {
 /* 14. AVISO DE RIESGO */
 
 .risk-notice {
-    background: #080d0a;
+    background: rgba(5, 9, 17, 0.94);
     border-top: 1px solid var(--border);
 }
 
 .risk-notice h2 {
-    color: var(--primary);
+    color: var(--secondary);
     font-size: 20px;
     margin-bottom: 20px;
 }
@@ -690,7 +692,7 @@ section:not(.hero) {
 /* 15. PIE DE PÁGINA */
 
 .footer {
-    background: #040705;
+    background: rgba(3, 6, 12, 0.97);
     border-top: 1px solid var(--border);
 }
 
@@ -738,7 +740,7 @@ section:not(.hero) {
 }
 
 .developer-credit a {
-    color: var(--primary);
+    color: var(--secondary);
 }
 
 
@@ -746,29 +748,31 @@ section:not(.hero) {
 
 ::selection {
     background: var(--primary);
-    color: #061109;
+    color: #ffffff;
 }
 
-/*BOTON ABRIR CUENTA*/
+
+/* 17. BOTÓN ABRIR CUENTA */
+
 .btn-register {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     padding: 10px 18px;
-    background: #20d5a2;
-    color: #080d0a;
+
+    background: var(--primary);
+    color: #ffffff;
+
     font-weight: 700;
     border-radius: 8px;
-    transition: 0.3s ease;
+
+    transition: var(--transition);
 }
+
 .btn-register:hover {
-    background: #36efbd;
+    background: #6ba5ff;
     transform: translateY(-2px);
-}
-/* Imagen Skyriss México (presentación) */
-
-
-
-
-.admin-access-button{display:inline-block;padding:10px 18px;border:1px solid #2ee6a8;border-radius:999px;color:#2ee6a8;text-decoration:none;font-weight:600}
-.admin-access-button:hover{background:#2ee6a8;color:#06120d}
+    box-shadow: 0 6px 18px rgba(57,133,255,0.3);
+}.admin-access-button{display:inline-block;padding:10px 18px;border:1px solid #3985ff;border-radius:999px;color:#a9ceff;text-decoration:none;font-weight:600}
+.admin-access-button:hover{background:#3985ff;color:#fff}
