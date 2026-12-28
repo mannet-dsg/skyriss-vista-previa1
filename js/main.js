@@ -149,72 +149,61 @@ document.addEventListener("click", event => {
 
 
 /* =====================================
-   6. FORMULARIO: ENVÍO POR WHATSAPP
+   6. FORMULARIO: ENVÍO A SUPABASE
 ===================================== */
 
 const formulario = document.getElementById("contact-form");
 const mensajeFormulario = document.getElementById("form-message");
 
 if (formulario) {
-
-    formulario.addEventListener("submit", (event) => {
-
+    formulario.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        // Validar los campos obligatorios.
-        if (!formulario.reportValidity()) {
-            return;
-        }
+        if (!formulario.reportValidity()) return;
 
-        // Obtener los datos del formulario.
-        const nombre = document.getElementById("name").value.trim();
-        const pais = document.getElementById("country").value;
-        const correo = document.getElementById("email").value.trim();
-        const telefono = document.getElementById("phone").value.trim();
-        const cuenta = document.getElementById("account").value;
-        const comentario = document.getElementById("message").value.trim();
+        const botonEnviar = formulario.querySelector('button[type="submit"]');
 
-        // Número oficial de WhatsApp de Susana.
-        const numeroWhatsApp = "525634837859";
+        const datosSolicitud = {
+            nombre: document.getElementById("name").value.trim(),
+            pais: document.getElementById("country").value,
+            correo: document.getElementById("email").value.trim(),
+            telefono: document.getElementById("phone").value.trim(),
+            cuenta_interes: document.getElementById("account").value,
+            comentarios: document.getElementById("message").value.trim() || null
+        };
 
-        // Preparar el mensaje.
-        const textoMensaje = `
-SOLICITUD DE INFORMACIÓN - SKYRISS
+        if (botonEnviar) botonEnviar.disabled = true;
 
-Nombre: ${nombre}
-País: ${pais}
-Correo electrónico: ${correo}
-WhatsApp del interesado: ${telefono}
-Cuenta de interés: ${cuenta}
-
-Comentarios:
-${comentario || "Sin comentarios adicionales."}
-        `.trim();
-
-        // Crear el enlace de WhatsApp.
-        const enlaceWhatsApp =
-            "https://wa.me/" +
-            numeroWhatsApp +
-            "?text=" +
-            encodeURIComponent(textoMensaje);
-
-        // Abrir WhatsApp en otra pestaña.
-        window.open(
-            enlaceWhatsApp,
-            "_blank",
-            "noopener,noreferrer"
-        );
-
-        // Informar al visitante.
         if (mensajeFormulario) {
-
-            mensajeFormulario.textContent =
-                "Se ha preparado tu solicitud. Completa el envío desde WhatsApp para que Susana pueda recibirla.";
-
+            mensajeFormulario.textContent = "Enviando tu solicitud...";
         }
 
-    });
+        try {
+            const { error } = await supabaseClient
+                .from("solicitudes")
+                .insert([datosSolicitud]);
 
+            if (error) throw error;
+
+            formulario.reset();
+
+            if (mensajeFormulario) {
+                mensajeFormulario.textContent =
+                    "¡Solicitud recibida! Nos pondremos en contacto contigo.";
+            }
+
+        } catch (error) {
+            console.error("Error al guardar la solicitud:", error);
+
+            if (mensajeFormulario) {
+                mensajeFormulario.textContent =
+                    "No pudimos enviar tu solicitud. Inténtalo nuevamente más tarde.";
+            }
+
+        } finally {
+            if (botonEnviar) botonEnviar.disabled = false;
+        }
+    });
 }
 
 /* 7. AÑO AUTOMÁTICO */
@@ -224,7 +213,7 @@ const fechaActual = new Date();
 const textoFooter = document.querySelector(".footer-bottom p");
 
 if (textoFooter) {
-    textoFooter.textContent ="© " + fechaActual.getFullYear() + " Skyriss. Infirmacion sujeta a aprobacion de la empresa.";
+    textoFooter.textContent ="© " + fechaActual.getFullYear() + " Skyriss. Información sujeta a aprobación de la empresa.";
 }
 
 /* 8. CERRAR DESPLEGABLE AL CAMBIAR A COMPUTADORA */
