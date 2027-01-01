@@ -1,0 +1,84 @@
+:root{--azul:#061c3f;--azul2:#0a2c5e;--azul3:#11407f;--dorado:#d9b45b;--dorado2:#f0d48a;--texto:#eef4ff;--suave:#b9cdea;--card:rgba(255,255,255,.06);--borde:rgba(217,180,91,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--azul) 0,#04122b 100%);color:var(--texto);line-height:1.55}
+a{color:var(--dorado2)}
+header{position:sticky;top:0;z-index:50;background:rgba(4,17,40,.96);border-bottom:1px solid var(--borde);backdrop-filter:blur(6px)}
+.barra{max-width:1180px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:16px}
+.logo{height:42px;width:auto;display:block}
+.logo-txt{font-weight:800;letter-spacing:3px;color:var(--dorado)}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav a{color:var(--texto);text-decoration:none;padding:9px 12px;border-radius:9px;font-size:15px}
+nav a:hover{background:rgba(255,255,255,.09)}
+nav a.cta{background:var(--dorado);color:#1a1405;font-weight:700}
+.desplegable{position:relative}
+.submenu{display:none;position:absolute;top:100%;left:0;min-width:190px;background:#081f45;border:1px solid var(--borde);border-radius:12px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.submenu a{display:block}
+.desplegable.abierto .submenu{display:block}
+#menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--borde);color:var(--texto);font-size:22px;border-radius:10px;padding:6px 13px;cursor:pointer}
+main{max-width:1180px;margin:auto;padding:0 18px 30px}
+section{padding:52px 0 8px}
+.kicker{letter-spacing:3px;font-size:12px;color:var(--dorado);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.08;margin:12px 0}
+h2{font-size:clamp(27px,4vw,40px);margin:8px 0 14px}
+h3{margin:0 0 8px}
+.suave{color:var(--suave)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding-top:56px}
+.hero .logo-grande{max-width:430px;width:100%;height:auto;margin-bottom:6px}
+.botones{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid var(--dorado)}
+.btn-oro{background:var(--dorado);color:#1a1405}
+.btn-linea{color:var(--dorado2);background:transparent}
+.grafica-card{background:var(--card);border:1px solid var(--borde);border-radius:20px;padding:20px}
+.grafica-cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.etiqueta{font-size:12px;border:1px solid var(--borde);border-radius:999px;padding:4px 11px;color:var(--dorado2);white-space:nowrap}
+.velas{display:flex;align-items:stretch;gap:3px;height:250px;margin-top:16px;border-bottom:1px solid rgba(255,255,255,.18);background:repeating-linear-gradient(180deg,transparent 0 49px,rgba(255,255,255,.06) 49px 50px)}
+.vela{flex:1;position:relative;min-width:4px}
+.mecha{position:absolute;left:50%;width:2px;transform:translateX(-50%)}
+.cuerpo{position:absolute;left:8%;right:8%;border-radius:2px}
+.verde .mecha,.verde .cuerpo{background:#2fbf71}
+.roja .mecha,.roja .cuerpo{background:#e5484d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:24px}
+.card:hover{border-color:var(--borde)}
+.card .icono{color:var(--dorado);font-size:22px}
+.card p{color:var(--suave)}
+.card a{font-weight:700;text-decoration:none}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.paso{background:var(--card);border-radius:18px;padding:24px;border:1px solid rgba(255,255,255,.13)}
+.paso b.num{font-size:34px;color:var(--dorado)}
+details{background:var(--card);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:17px 20px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{color:var(--suave);margin:10px 0 2px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+form{display:grid;gap:12px;background:var(--card);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:24px}
+label{font-size:14px;color:var(--suave);display:grid;gap:6px}
+input,select,textarea{width:100%;padding:13px;border-radius:11px;border:1px solid rgba(255,255,255,.25);background:#081f45;color:var(--texto);font:inherit}
+textarea{min-height:96px;resize:vertical}
+button.enviar{background:var(--dorado);color:#1a1405;font-weight:800;border:0;border-radius:999px;padding:15px;cursor:pointer;font-size:16px}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{width:auto;margin-top:4px}
+.lista-scroll{max-height:340px;overflow-y:auto;background:var(--card);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:8px 20px;scrollbar-width:thin}
+.comentario{border-bottom:1px solid rgba(255,255,255,.1);padding:14px 0}
+.comentario:last-child{border-bottom:0}
+.comentario small{color:var(--suave)}
+.aviso{border:1px solid var(--borde);border-radius:18px;padding:24px;background:rgba(217,180,91,.07)}
+#panel{display:none}
+#panel.visible{display:block}
+.panel-card{background:var(--card);border:1px solid var(--borde);border-radius:18px;padding:22px;margin:16px 0}
+.mini{border:0;border-radius:999px;padding:8px 15px;font-weight:700;cursor:pointer;margin-right:8px}
+.aprobar{background:#2fbf71;color:#04150b}
+.borrar{background:#e5484d;color:#fff}
+.estado{font-size:12px;border-radius:999px;padding:3px 10px;border:1px solid var(--borde);color:var(--dorado2)}
+footer{border-top:1px solid rgba(255,255,255,.14);margin-top:56px;padding:34px 18px;text-align:center;color:var(--suave)}
+footer .logo{margin:0 auto 12px}
+.mensaje{border-radius:12px;padding:13px 16px;background:rgba(47,191,113,.14);border:1px solid rgba(47,191,113,.5);display:none}
+@media(max-width:860px){
+  .hero,.dos{grid-template-columns:1fr}
+  #menu-btn{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#04122b;padding:12px 18px 18px;border-bottom:1px solid var(--borde)}
+  nav.abierto{display:flex}
+  .submenu{position:static;box-shadow:none;margin:4px 0 8px}
+  .logo{height:34px}
+  section{padding-top:38px}
+}

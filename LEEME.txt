@@ -1,0 +1,27 @@
+INVDVISION - versión gerente, desglosada para VS Code
+====================================================
+
+Esta es la MISMA versión que te gustó el 30 de diciembre («justo así»),
+solo separada en carpetas para que la revises y sigas agregando cosas.
+No se cambió el diseño ni el comportamiento.
+
+Dónde va cada cosa
+------------------
+index.html        Todo el contenido visible: menú, cuentas, gráfica,
+                  preguntas frecuentes, comentarios, panel y formulario.
+css/estilos.css   Todos los estilos: colores azules, tamaños, celular/tablet/computadora.
+js/app.js         Todo el comportamiento: menú desplegable, velas,
+                  comentarios, panel de administración y formulario.
+
+Cómo abrirla
+------------
+Abre la carpeta completa en VS Code (Archivo > Abrir carpeta) y abre
+index.html en el navegador. Los tres archivos deben quedarse juntos,
+con css y js como carpetas hermanas de index.html, o la página se
+verá sin estilos y sin funciones.
+
+Límite que ya conoces
+---------------------
+Comentarios y solicitudes se guardan solo en el navegador donde se
+abre. Es la versión para el visto bueno del gerente, todavía no el
+sistema compartido entre equipos.
