@@ -235,4 +235,4 @@ window.addEventListener("resize", () => {
 
     }
 
-});
+})

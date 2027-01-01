@@ -6,19 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#080d0a">
+    <meta name="theme-color" content="#080b12">
 
-    <title>Administración | Skyriss</title>
+    <title>Administración | SKYRISS</title>
 
     <link rel="stylesheet" href="css/admin.css">
 
-    <!-- Biblioteca de Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-
-    <!-- Conexión del proyecto -->
     <script src="js/supabase.js" defer></script>
-
-    <!-- Sistema de administración -->
     <script src="js/admin.js" defer></script>
 </head>
 
@@ -26,27 +21,27 @@
 
     <main class="admin-container">
 
+        <!-- =================================
+             ACCESO ADMINISTRATIVO
+        ================================== -->
+
         <section class="admin-login" id="admin-login">
 
             <div class="admin-brand">
                 <span>SKYRISS</span>
-                <small>Panel de administración</small>
+                <small>Centro de administración</small>
             </div>
 
             <h1>Acceso privado</h1>
 
             <p>
-                Inicia sesión para administrar los comentarios
-                de Skyriss.
+                Inicia sesión para administrar la plataforma.
             </p>
 
             <form id="login-form">
 
                 <div class="admin-field">
-
-                    <label for="admin-email">
-                        Correo electrónico
-                    </label>
+                    <label for="admin-email">Correo electrónico</label>
 
                     <input
                         type="email"
@@ -55,14 +50,10 @@
                         placeholder="Tu correo electrónico"
                         required
                     >
-
                 </div>
 
                 <div class="admin-field">
-
-                    <label for="admin-password">
-                        Contraseña
-                    </label>
+                    <label for="admin-password">Contraseña</label>
 
                     <input
                         type="password"
@@ -71,7 +62,6 @@
                         placeholder="Tu contraseña"
                         required
                     >
-
                 </div>
 
                 <button type="submit" id="login-button">
@@ -88,19 +78,29 @@
             </form>
 
             <a href="index.html" class="admin-back">
-                Volver a Skyriss
+                Volver a SKYRISS
             </a>
 
         </section>
 
 
-        <section class="admin-dashboard" id="admin-dashboard" hidden>
+        <!-- =================================
+             CENTRO ADMINISTRATIVO
+        ================================== -->
+
+        <section
+            class="admin-dashboard"
+            id="admin-dashboard"
+            hidden
+        >
+
+            <!-- ENCABEZADO -->
 
             <header class="admin-header">
 
                 <div>
                     <span>SKYRISS</span>
-                    <h1>Moderación de comentarios</h1>
+                    <h1>Centro de administración</h1>
                 </div>
 
                 <button type="button" id="logout-button">
@@ -109,44 +109,405 @@
 
             </header>
 
+
+            <!-- BIENVENIDA -->
+
             <div class="admin-welcome">
+
                 <p id="admin-user"></p>
+
                 <p>
-                    Revisa los comentarios antes de permitir
-                    su publicación.
+                    Administra las operaciones, colaboradores
+                    y solicitudes de SKYRISS.
                 </p>
-            </div>
-
-            <div class="admin-filters">
-
-                <button type="button" data-filter="todos" class="active">
-                    Todos
-                </button>
-
-                <button type="button" data-filter="pendiente">
-                    Pendientes
-                </button>
-
-                <button type="button" data-filter="aprobado">
-                    Aprobados
-                </button>
-
-                <button type="button" data-filter="rechazado">
-                    Rechazados
-                </button>
 
             </div>
 
-            <div
-                id="admin-comments"
-                class="admin-comments"
-                aria-live="polite"
-            >
-                Cargando comentarios...
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="admin-navigation" aria-label="Administración">
+
+                <button
+                    type="button"
+                    class="admin-nav-button active"
+                    data-section="inicio"
+                >
+                    Inicio
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-nav-button"
+                    data-section="solicitudes"
+                >
+                    Solicitudes
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-nav-button"
+                    data-section="mis-solicitudes"
+                >
+                    Mis solicitudes
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-nav-button"
+                    data-section="colaboradores"
+                >
+                    Colaboradores
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-nav-button"
+                    data-section="comentarios"
+                >
+                    Comentarios
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-nav-button"
+                    data-section="asignaciones"
+                >
+                    Asignaciones
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-nav-button"
+                    data-section="configuracion"
+                >
+                    Configuración
+                </button>
+
+            </nav>
+
+
+            <!-- CONTENIDO ADMINISTRATIVO -->
+
+            <div class="admin-sections">
+
+
+                <!-- INICIO -->
+
+                <section
+                    class="admin-section"
+                    id="section-inicio"
+                    data-admin-section="inicio"
+                >
+
+                    <div class="section-heading">
+                        <h2>Resumen general</h2>
+
+                        <p>
+                            Estado y actividad de la plataforma.
+                        </p>
+                    </div>
+
+                    <div class="admin-overview">
+
+                        <article class="admin-overview-card">
+                            <span>Solicitudes</span>
+                            <strong id="overview-solicitudes">--</strong>
+                            <small>Solicitudes registradas</small>
+                        </article>
+
+                        <article class="admin-overview-card">
+                            <span>Colaboradores</span>
+                            <strong id="overview-colaboradores">--</strong>
+                            <small>Perfiles registrados</small>
+                        </article>
+
+                        <article class="admin-overview-card">
+                            <span>Pendientes</span>
+                            <strong id="overview-pendientes">--</strong>
+                            <small>Por revisar</small>
+                        </article>
+
+                        <article class="admin-overview-card">
+                            <span>Comentarios</span>
+                            <strong id="overview-comentarios">--</strong>
+                            <small>Comentarios recibidos</small>
+                        </article>
+
+                    </div>
+
+                    <div class="admin-module-card">
+
+                        <h3>Actividad del sistema</h3>
+
+                        <div id="admin-recent-activity">
+                            La actividad aparecerá aquí.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SOLICITUDES -->
+
+                <section
+                    class="admin-section"
+                    id="section-solicitudes"
+                    data-admin-section="solicitudes"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <h2>Todas las solicitudes</h2>
+
+                        <p>
+                            Consulta y supervisa las solicitudes
+                            recibidas por SKYRISS.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-toolbar">
+
+                        <button
+                            type="button"
+                            class="admin-refresh-button"
+                            id="refresh-solicitudes"
+                        >
+                            Actualizar
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="admin-data-container"
+                        id="admin-solicitudes"
+                    >
+                        Las solicitudes aparecerán aquí.
+                    </div>
+
+                </section>
+
+
+                <!-- MIS SOLICITUDES -->
+
+                <section
+                    class="admin-section"
+                    id="section-mis-solicitudes"
+                    data-admin-section="mis-solicitudes"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <h2>Mis solicitudes</h2>
+
+                        <p>
+                            Solicitudes asignadas a tu perfil
+                            como colaboradora.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-data-container" id="admin-mis-solicitudes">
+                        Tus solicitudes aparecerán aquí.
+                    </div>
+
+                </section>
+
+
+                <!-- COLABORADORES -->
+
+                <section
+                    class="admin-section"
+                    id="section-colaboradores"
+                    data-admin-section="colaboradores"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <h2>Gestión de colaboradores</h2>
+
+                        <p>
+                            Administra perfiles, autorizaciones
+                            y límites de trabajo.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-toolbar">
+
+                        <button
+                            type="button"
+                            class="admin-refresh-button"
+                            id="refresh-colaboradores"
+                        >
+                            Actualizar colaboradores
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="admin-data-container"
+                        id="admin-colaboradores"
+                    >
+                        Los colaboradores aparecerán aquí.
+                    </div>
+
+                </section>
+
+
+                <!-- COMENTARIOS -->
+
+                <section
+                    class="admin-section"
+                    id="section-comentarios"
+                    data-admin-section="comentarios"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <h2>Moderación de comentarios</h2>
+
+                        <p>
+                            Revisa los comentarios antes de permitir
+                            su publicación.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-filters">
+
+                        <button
+                            type="button"
+                            data-filter="todos"
+                            class="active"
+                        >
+                            Todos
+                        </button>
+
+                        <button
+                            type="button"
+                            data-filter="pendiente"
+                        >
+                            Pendientes
+                        </button>
+
+                        <button
+                            type="button"
+                            data-filter="aprobado"
+                        >
+                            Aprobados
+                        </button>
+
+                        <button
+                            type="button"
+                            data-filter="rechazado"
+                        >
+                            Rechazados
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="admin-comments"
+                        class="admin-comments"
+                        aria-live="polite"
+                    >
+                        Cargando comentarios...
+                    </div>
+
+                    <p
+                        id="admin-feedback"
+                        class="admin-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </section>
+
+
+                <!-- ASIGNACIONES -->
+
+                <section
+                    class="admin-section"
+                    id="section-asignaciones"
+                    data-admin-section="asignaciones"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <h2>Asignaciones</h2>
+
+                        <p>
+                            Supervisa la distribución de solicitudes
+                            entre los colaboradores.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-data-container" id="admin-asignaciones">
+                        Las asignaciones aparecerán aquí.
+                    </div>
+
+                </section>
+
+
+                <!-- CONFIGURACIÓN -->
+
+                <section
+                    class="admin-section"
+                    id="section-configuracion"
+                    data-admin-section="configuracion"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <h2>Configuración del sistema</h2>
+
+                        <p>
+                            Parámetros generales de funcionamiento.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-module-card">
+
+                        <h3>Límites de solicitudes</h3>
+
+                        <p>
+                            Configuración inicial prevista:
+                        </p>
+
+                        <ul>
+                            <li>Susana: 10 solicitudes diarias.</li>
+                            <li>Otros colaboradores: 5 solicitudes diarias.</li>
+                            <li>Administradores sin participación laboral: sin asignaciones.</li>
+                        </ul>
+
+                        <p class="admin-notice">
+                            Los valores se conectarán a la configuración
+                            de Supabase en la siguiente etapa.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
             </div>
+
+
+            <!-- MENSAJE GENERAL -->
 
             <p
-                id="admin-feedback"
+                id="admin-global-feedback"
                 class="admin-message"
                 role="status"
                 aria-live="polite"

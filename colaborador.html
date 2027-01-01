@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de colaboradores SKYRISS">
+
+    <title>SKYRISS | Panel de colaborador</title>
+
+    <link rel="stylesheet" href="css/colaborador.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/colaborador.js" defer></script>
+</head>
+
+<body>
+
+    <div class="panel-container">
+
+        <header class="panel-header">
+
+            <div>
+                <h1>SKYRISS</h1>
+                <p>Panel de colaborador</p>
+            </div>
+
+            <div>
+                <span id="nombre-colaborador"></span>
+
+                <button id="btn-logout" type="button" hidden>
+                    Cerrar sesión
+                </button>
+            </div>
+
+        </header>
+
+        <main>
+
+            <!-- INICIO DE SESIÓN -->
+
+            <section id="login-section" class="welcome-card">
+
+                <h2>Acceso de colaboradores</h2>
+
+                <p>Ingresa con tu correo y contraseña.</p>
+
+                <form id="login-form">
+
+                    <label for="login-email">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="correo@ejemplo.com"
+                        required
+                        autocomplete="username"
+                    >
+
+                    <label for="login-password">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Tu contraseña"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                    <button type="submit">
+                        Ingresar
+                    </button>
+
+                    <p id="login-message" role="status"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- PANEL PRINCIPAL -->
+
+            <section id="panel-contenido" hidden>
+
+                <div class="panel-bienvenida">
+
+                    <h2>Panel de trabajo</h2>
+
+                    <p>Consulta tus solicitudes y actividad diaria.</p>
+
+                </div>
+
+
+                <!-- ESTADÍSTICAS -->
+
+                <section class="estadisticas">
+
+                    <article class="stat-card">
+
+                        <h3>Solicitudes de hoy</h3>
+
+                        <p id="solicitudes-hoy">0</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <h3>Límite diario</h3>
+
+                        <p id="limite-diario">0</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <h3>Disponibles</h3>
+
+                        <p id="solicitudes-disponibles">0</p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- SOLICITUDES -->
+
+                <section class="solicitudes-section">
+
+                    <div class="solicitudes-header">
+
+                        <h2>Mis solicitudes</h2>
+
+                        <span id="total-solicitudes">
+                            0 solicitudes
+                        </span>
+
+                    </div>
+
+                    <div id="lista-solicitudes">
+
+                        <p>Cargando solicitudes...</p>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+
+        <footer class="panel-footer">
+
+            <p>SKYRISS | Sistema de gestión de colaboradores</p>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

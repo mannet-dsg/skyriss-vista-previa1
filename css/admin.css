@@ -1,15 +1,17 @@
- /* =====================================
-   SKYRISS - ESTILOS DE ADMINISTRACIÓN
+/* =====================================
+   SKYRISS - CENTRO DE ADMINISTRACIÓN
 ===================================== */
 
 :root {
     --admin-bg: #080b12;
     --admin-card: #101b30;
+    --admin-card-light: #15233b;
     --admin-green: #3985ff;
     --admin-text: #f5f8ff;
     --admin-muted: #b8c5d8;
     --admin-border: rgba(255, 255, 255, 0.09);
     --admin-red: #e46b6b;
+    --admin-yellow: #e9c46a;
 }
 
 * {
@@ -27,7 +29,9 @@ body {
 }
 
 button,
-input {
+input,
+select,
+textarea {
     font: inherit;
 }
 
@@ -39,10 +43,14 @@ button {
     display: none !important;
 }
 
+/* =====================================
+   CONTENEDOR
+===================================== */
+
 .admin-container {
-    width: min(100% - 32px, 1050px);
+    width: min(100% - 32px, 1250px);
     margin: 0 auto;
-    padding: 50px 0;
+    padding: 40px 0;
 }
 
 /* =====================================
@@ -160,11 +168,11 @@ button {
 }
 
 .admin-message.success {
-    color: var(--admin-green);
+    color: #20d5a2;
 }
 
 /* =====================================
-   PANEL
+   ENCABEZADO
 ===================================== */
 
 .admin-header {
@@ -177,7 +185,7 @@ button {
 }
 
 .admin-header h1 {
-    margin-bottom: 0;
+    margin: 10px 0 0;
     font-size: 27px;
 }
 
@@ -193,8 +201,17 @@ button {
     border-color: var(--admin-green);
 }
 
+#logout-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   BIENVENIDA
+===================================== */
+
 .admin-welcome {
-    margin: 28px 0;
+    margin: 25px 0;
     color: var(--admin-muted);
     line-height: 1.6;
 }
@@ -205,7 +222,185 @@ button {
 }
 
 /* =====================================
-   FILTROS
+   NAVEGACIÓN
+===================================== */
+
+.admin-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-nav-button {
+    padding: 12px 17px;
+    color: var(--admin-muted);
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.admin-nav-button:hover {
+    color: white;
+    border-color: var(--admin-green);
+}
+
+.admin-nav-button.active {
+    color: white;
+    background: var(--admin-green);
+    border-color: var(--admin-green);
+    font-weight: 700;
+}
+
+/* =====================================
+   SECCIONES
+===================================== */
+
+.admin-sections {
+    min-height: 350px;
+}
+
+.admin-section {
+    animation: adminAppear 0.2s ease;
+}
+
+@keyframes adminAppear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin: 0 0 9px;
+    font-size: 25px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--admin-muted);
+    line-height: 1.6;
+}
+
+/* =====================================
+   RESUMEN GENERAL
+===================================== */
+
+.admin-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.admin-overview-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 13px;
+}
+
+.admin-overview-card span {
+    color: var(--admin-muted);
+    font-size: 14px;
+}
+
+.admin-overview-card strong {
+    color: var(--admin-green);
+    font-size: 34px;
+}
+
+.admin-overview-card small {
+    color: var(--admin-muted);
+}
+
+/* =====================================
+   TARJETAS DE MÓDULOS
+===================================== */
+
+.admin-module-card {
+    padding: 23px;
+    margin-bottom: 20px;
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 13px;
+}
+
+.admin-module-card h3 {
+    margin-top: 0;
+}
+
+.admin-module-card p,
+.admin-module-card li {
+    color: var(--admin-muted);
+    line-height: 1.7;
+}
+
+.admin-notice {
+    padding: 12px;
+    background: rgba(57, 133, 255, 0.10);
+    border-left: 3px solid var(--admin-green);
+    border-radius: 5px;
+}
+
+/* =====================================
+   HERRAMIENTAS
+===================================== */
+
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-refresh-button {
+    padding: 11px 17px;
+    color: white;
+    background: var(--admin-green);
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.admin-refresh-button:hover {
+    background: #1763d6;
+}
+
+/* =====================================
+   CONTENEDORES DE DATOS
+===================================== */
+
+.admin-data-container {
+    display: grid;
+    gap: 15px;
+}
+
+.admin-empty {
+    padding: 30px;
+    color: var(--admin-muted);
+    text-align: center;
+    background: var(--admin-card);
+    border-radius: 12px;
+}
+
+/* =====================================
+   FILTROS DE COMENTARIOS
 ===================================== */
 
 .admin-filters {
@@ -267,12 +462,12 @@ button {
 }
 
 .status-pendiente {
-    color: #e9c46a;
+    color: var(--admin-yellow);
     background: rgba(233, 196, 106, 0.12);
 }
 
 .status-aprobado {
-    color: var(--admin-green);
+    color: #20d5a2;
     background: rgba(32, 213, 162, 0.12);
 }
 
@@ -321,22 +516,30 @@ button {
     cursor: not-allowed;
 }
 
-.admin-empty {
-    padding: 30px;
-    color: var(--admin-muted);
-    text-align: center;
-    background: var(--admin-card);
-    border-radius: 12px;
+/* =====================================
+   MENSAJE GENERAL
+===================================== */
+
+#admin-global-feedback {
+    margin-top: 25px;
 }
 
 /* =====================================
    ADAPTACIÓN MÓVIL
 ===================================== */
 
+@media (max-width: 850px) {
+
+    .admin-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
 @media (max-width: 600px) {
 
     .admin-container {
-        width: min(100% - 22px, 1050px);
+        width: min(100% - 22px, 1250px);
         padding: 25px 0;
     }
 
@@ -352,6 +555,21 @@ button {
 
     .admin-header h1 {
         font-size: 23px;
+    }
+
+    .admin-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-nav-button {
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .admin-overview {
+        grid-template-columns: 1fr;
     }
 
     .admin-comment-header {

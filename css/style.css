@@ -774,5 +774,4 @@ section:not(.hero) {
     background: #6ba5ff;
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(57,133,255,0.3);
-}.admin-access-button{display:inline-block;padding:10px 18px;border:1px solid #3985ff;border-radius:999px;color:#a9ceff;text-decoration:none;font-weight:600}
-.admin-access-button:hover{background:#3985ff;color:#fff}
+}

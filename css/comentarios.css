@@ -12,8 +12,8 @@
 
 .comments-intro,
 .comments-form-container {
-    background: rgba(20, 32, 25, 0.82);
-    border: 1px solid rgba(53, 216, 121, 0.16);
+    background: rgba(17, 64, 221, 0.82);
+    border: 1px solid rgba(41, 98, 204, 0.733);
     border-radius: 16px;
     padding: 28px;
 }
@@ -34,7 +34,7 @@
     font-size: 0.88rem;
     padding: 12px 14px;
     border-left: 3px solid var(--primary);
-    background: rgba(53, 216, 121, 0.07);
+    background: rgba(21, 93, 226, 0.918);
     border-radius: 5px;
 }
 
